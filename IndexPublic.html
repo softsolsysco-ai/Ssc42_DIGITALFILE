@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft.Solsysco</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+        }
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="miIframe" allowfullscreen></iframe>
+
+    <script>
+        // Obtiene los parámetros de la URL actual
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Captura el valor de PUBLIC, o usa '2167' por defecto si no existe
+        const publicValue = urlParams.get('PUBLIC') || '2167';
+
+        // Construye la URL base del Apps Script
+        const baseUrl = "https://script.google.com/macros/s/AKfycbxQyYfIINnltiEsTZfzGhk-TziWGQwEGP23fI-2zq72I5wREMrGw-SdOfHc-CMKpqMv/exec";
+
+        // Asigna la URL con el parámetro dinámico al src del iframe
+        document.getElementById('miIframe').src = `${baseUrl}?PUBLIC=${publicValue}`;
+    </script>
+</body>
+</html>
